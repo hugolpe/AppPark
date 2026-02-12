@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AppPark.PedidosPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Pedidos">
+
+    <VerticalStackLayout Padding="10" Spacing="5">
+
+        <Label Text="Seleccione el Área"
+               FontSize="26"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/>
+
+        <!-- PICKER DE ÁREAS -->
+        <Picker x:Name="pickerArea"
+                Title="Seleccione un área"
+                FontSize="20"
+                SelectedIndexChanged="OnAreaChanged">
+            <Picker.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>Salón Principal</x:String>
+                    <x:String>Terraza</x:String>
+                    <x:String>Otra Área</x:String>
+                </x:Array>
+            </Picker.ItemsSource>
+        </Picker>
+
+        <!-- LABEL CON SELECCIÓN -->
+        <Label x:Name="lblAreaSeleccionada"
+               Text="No ha seleccionado un área"
+               FontSize="22"
+               HorizontalOptions="Center"
+               TextColor="DarkBlue"/>
+
+        <!-- MESAS -->
+        <Label Text="Mesas disponibles"
+               FontSize="22"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               Margin="0,20,0,0"/>
+
+        <CollectionView x:Name="cvMesas"
+                        ItemsSource="{Binding Mesas}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnMesaSeleccionada"
+                        HeightRequest="270">
+
+            <CollectionView.ItemsLayout>
+                <!-- GRID AUTOMÁTICO DE 4 COLUMNAS -->
+                <GridItemsLayout Orientation="Vertical" Span="4" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        Stroke="#888"
+                        StrokeThickness="1"
+                        Background="#eeeeee"
+                        StrokeShape="RoundRectangle 10">
+                        <Border.Padding>
+                            <Thickness>15</Thickness>
+                        </Border.Padding>
+                        <Border.Margin>
+                            <Thickness>5</Thickness>
+                        </Border.Margin>
+                        <Label Text="{Binding}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"/>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

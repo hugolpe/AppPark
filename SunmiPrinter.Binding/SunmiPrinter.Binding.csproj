@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+
+
+		<TargetFramework>net8.0-android34.0</TargetFramework>
+
+
+
+
+		<OutputType>Library</OutputType>
+		<AndroidUseLatestPlatformSdk>true</AndroidUseLatestPlatformSdk>
+		<AndroidApplication>false</AndroidApplication>
+		<AndroidClassParser>class-parse</AndroidClassParser>
+		<GenerateJavaStubs>true</GenerateJavaStubs>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<EmbeddedReferenceJar Include="printerlibrary-1.0.15.aar" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="ZXing.Net.Maui" Version="0.6.0" />
+	  <PackageReference Include="ZXing.Net.Maui.Controls" Version="0.6.0" />
+	</ItemGroup>
+
+</Project>

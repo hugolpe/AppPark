@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Class="AppPark.Popups.BlockedCallPopup">
+
+    <VerticalStackLayout Padding="25" Spacing="20"
+                         BackgroundColor="White"
+                         WidthRequest="320">
+
+        <Label Text="❌ Llamada No Permitida"
+               FontSize="24"
+               TextColor="Red"
+               HorizontalOptions="Center"
+               FontAttributes="Bold"/>
+
+        <Label x:Name="lblNumero"
+               FontSize="22"
+               TextColor="Black"
+               HorizontalOptions="Center"/>
+
+        <Label Text="Este número no está autorizado."
+               FontSize="18"
+               TextColor="Gray"
+               HorizontalOptions="Center"/>
+
+        <Button Text="OK"
+                BackgroundColor="#D32F2F"
+                TextColor="White"
+                Clicked="OnCloseClicked"/>
+
+    </VerticalStackLayout>
+</toolkit:Popup>

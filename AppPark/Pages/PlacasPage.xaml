@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:AppPark.ViewModels"
+             x:Class="AppPark.Pages.PlacasPage"
+             Title="Placas">
+    <ContentPage.Content>
+        <StackLayout>
+            <Button Text="Escanear" Clicked="OnScanClicked" />
+            <RefreshView Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsBusy}">
+                <CollectionView ItemsSource="{Binding Placas}" SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="12" ColumnDefinitions="*,Auto">
+                                <StackLayout>
+                                    <Label Text="{Binding Placa}" FontSize="18" FontAttributes="Bold" />
+                                    <Label Text="{Binding Ticket, StringFormat='Ticket: {0}'}" FontSize="14" />
+                                    <Label Text="{Binding FechaEntrada, StringFormat='Entrada: {0:dd/MM/yyyy HH:mm}'}" FontSize="12" TextColor="Gray" />
+                                </StackLayout>
+
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

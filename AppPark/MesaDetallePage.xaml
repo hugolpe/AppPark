@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    x:Class="AppPark.MesaDetallePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Detalle de Mesa">
+
+    <VerticalStackLayout Padding="5" Spacing="1">
+
+        <!-- Número de la mesa -->
+        <Label x:Name="lblMesa"
+               Text="Mesa X"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/>
+
+        <!-- PICKER DE PRODUCTOS -->
+        <Label Text="Producto"
+               FontSize="18"
+               FontAttributes="Bold"/>
+
+        <!--<Picker x:Name="pickerProducto"
+                Title="Seleccione un producto"
+                ItemDisplayBinding="{Binding Nombre}"
+                FontSize="18" />-->
+
+        <Picker x:Name="pickerProducto"
+        Title="Seleccione un producto"
+        ItemDisplayBinding="{Binding Display}"
+        FontSize="18" />
+
+
+
+
+        <!-- PICKER DE CANTIDAD -->
+        <Label Text="Cantidad"
+               FontSize="18"
+               FontAttributes="Bold"/>
+
+        <Picker x:Name="pickerCantidad"
+                Title="Seleccionar cantidad"
+                FontSize="18">
+            <Picker.Items>
+                <x:String>1</x:String>
+                <x:String>2</x:String>
+                <x:String>3</x:String>
+                <x:String>4</x:String>
+                <x:String>5</x:String>
+                <x:String>10</x:String>
+            </Picker.Items>
+        </Picker>
+
+        <!-- BOTÓN AGREGAR -->
+        <Button Text="Agregar Producto"
+                BackgroundColor="#1976d2"
+                TextColor="White"
+                CornerRadius="10"
+                Padding="10"
+                FontSize="20"
+                Clicked="OnAgregarProducto"/>
+
+
+        <!-- ENCABEZADO TABLA -->
+        <Grid ColumnDefinitions="*,70,90,90"
+              ColumnSpacing="12"
+              Padding="4"
+              Margin="0,10,0,0">
+
+            <Label Text="Producto" FontAttributes="Bold"/>
+            <Label Grid.Column="1" Text="Cant." FontAttributes="Bold" HorizontalTextAlignment="End"/>
+            <Label Grid.Column="2" Text="Precio" FontAttributes="Bold" HorizontalTextAlignment="End"/>
+            <Label Grid.Column="3" Text="Total" FontAttributes="Bold" HorizontalTextAlignment="End"/>
+
+        </Grid>
+
+        <!-- LISTA DE PRODUCTOS -->
+        <CollectionView x:Name="cvProductos"
+                        ItemsSource="{Binding Productos}"
+                        HeightRequest="250">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,70,90,90"
+                          ColumnSpacing="12"
+                          Padding="6"
+                          Margin="0,3"
+                          BackgroundColor="#f2f2f2">
+
+                        <Label Text="{Binding Nombre}" FontSize="16"/>
+                        <Label Grid.Column="1" Text="{Binding Cantidad}" FontSize="16" HorizontalTextAlignment="End"/>
+                        <Label Grid.Column="2" Text="{Binding Precio, StringFormat='${0:N0}'}" FontSize="16" HorizontalTextAlignment="End"/>
+                        <Label Grid.Column="3" Text="{Binding Total, StringFormat='${0:N0}'}" FontSize="16" HorizontalTextAlignment="End"/>
+
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <!-- TOTAL -->
+        <HorizontalStackLayout HorizontalOptions="End" Spacing="10">
+            <Label Text="Total:" FontSize="22" FontAttributes="Bold"/>
+            <Label Text="{Binding GranTotal, StringFormat='${0:N0}'}"
+                   FontSize="26" FontAttributes="Bold" TextColor="DarkGreen"/>
+        </HorizontalStackLayout>
+
+        <!-- BOTONES: GUARDAR y CANCELAR -->
+        <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+
+            <Button Text="Guardar"
+            BackgroundColor="Green"
+            TextColor="White"
+            CornerRadius="10"
+            Padding="10"
+            FontSize="20"
+            Clicked="OnGuardarClicked"
+            WidthRequest="150"/>
+
+            <Button Text="Cancelar"
+            BackgroundColor="Red"
+            TextColor="White"
+            CornerRadius="10"
+            Padding="10"
+            FontSize="20"
+            Clicked="OnCancelarClicked"
+            WidthRequest="150"/>
+
+        </HorizontalStackLayout>
+
+
+    </VerticalStackLayout>
+
+</ContentPage>

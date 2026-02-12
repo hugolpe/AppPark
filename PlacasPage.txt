@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="AppPark.PlacasPage"
+    Title="Validar Placa">
+
+    <VerticalStackLayout Spacing="10" Padding="20">
+
+        <Label Text="Ingrese placa del vehículo:" FontSize="18"/>
+
+        <!-- Replaced HorizontalStackLayout with Grid to avoid FillAndExpand deprecation -->
+        <Grid ColumnDefinitions="*,Auto">
+            <Entry x:Name="txtPlaca"
+                   Placeholder="Ej: ABC123"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextChanged="txtPlaca_TextChanged"
+                   Grid.Column="0"/>
+
+            <Button Text="Validar"
+                    Clicked="OnValidarClicked"
+                    WidthRequest="100"
+                    Grid.Column="1"/>
+        </Grid>
+
+
+
+        <Picker x:Name="pickerTarifa" Title="Seleccione una tarifa" TitleColor="Black" IsVisible="False"/>
+        <Button x:Name="btnRegistrar" Text="Registrar Entrada" Clicked="OnRegistrarClicked" IsVisible="False"/>
+
+        <!-- ?? LISTA DE VEHÍCULOS REGISTRADOS -->
+        <Label Text="Vehículos Dentro:" 
+       FontSize="20" 
+       FontAttributes="Bold"
+       Margin="0,20,0,10"/>
+
+        <CollectionView x:Name="listaDentro" HeightRequest="300" ItemSizingStrategy="MeasureAll">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <!-- Compact item: left = placa, right = dos líneas con fecha y tiempo -->
+                    <Border Stroke="#cccccc" StrokeThickness="1" StrokeShape="RoundRectangle 8" Margin="0,4" HeightRequest="64">
+                        <Grid Padding="8" ColumnDefinitions="Auto,*" RowDefinitions="*">
+                            <!-- Placa: izquierda, centrada verticalmente -->
+                            <Label Grid.Column="0"
+                                   Text="{Binding placa}"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Start"
+                                   LineBreakMode="NoWrap"
+                                   WidthRequest="120"/>
+
+                            <!-- Derecha: dos líneas -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <!-- Línea 1: fecha y hora -->
+                                <Label Text="{Binding fechaEntrada, StringFormat='Entró: {0:dd/MM/yyyy HH:mm}'}"
+                                       FontSize="13"
+                                       LineHeight="1.0"
+                                       TextColor="Black"
+                                       LineBreakMode="TailTruncation"/>
+
+                                <!-- Línea 2: tiempo dentro (horas y minutos) usando FormattedString para combinar bindings -->
+                                <Label FontSize="13" LineHeight="1.0" TextColor="Black">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Tiempo: " />
+                                            <Span Text="{Binding horas, StringFormat='{0}h '}" />
+                                            <Span Text="{Binding minutos, StringFormat='{0}m'}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label x:Name="lblResultado" FontSize="18" TextColor="Blue"/>
+        <Label x:Name="lblTipo" FontSize="16" TextColor="Black"/>
+        <Label x:Name="lblFormato" FontSize="16" TextColor="Black"/>
+
+    </VerticalStackLayout>
+</ContentPage>

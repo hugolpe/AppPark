@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppPark.ArqueoPage"
+             Title="Arqueo de Caja">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Label Text="Arqueo de Caja" 
+               FontSize="28" 
+               HorizontalOptions="Center" 
+               FontAttributes="Bold"/>
+
+        <!-- TABLA -->
+        <CollectionView x:Name="ListaArqueo"
+                        ItemsSource="{Binding Items}"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <!-- Removed x:DataType to fix XLS0431 and XLS0414 -->
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,*,*" Padding="5">
+
+                        <!-- VALOR -->
+                        <Label Text="{Binding Valor}" 
+                               FontSize="20"/>
+
+                        <!-- CANTIDAD -->
+                        <Entry Grid.Column="1"
+                               Keyboard="Numeric"
+                               Text="{Binding Cantidad, Mode=TwoWay}"
+                               TextChanged="OnCantidadChanged"
+                               FontSize="20"
+                               HorizontalTextAlignment="Center"
+                               WidthRequest="80"/>
+
+                        <!-- TOTAL -->
+                        <Label Grid.Column="2"
+                               Text="{Binding Total, StringFormat='${0:N0}'}"
+                               FontSize="20"
+                               HorizontalTextAlignment="End"/>
+
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- TOTAL GENERAL -->
+        <Label x:Name="lblGranTotal"
+               Text="Total: $0"
+               FontSize="26"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/>
+
+        <!-- BOTONES -->
+        <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+            <Button Text="Limpiar" Clicked="OnLimpiarClicked" BackgroundColor="Orange" />
+            <Button Text="Cerrar Caja" Clicked="OnCerrarCajaClicked" BackgroundColor="Green" TextColor="White"/>
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+
+</ContentPage>

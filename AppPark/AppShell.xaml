@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="AppPark.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:AppPark"
+    Title="AppPark"
+    FlyoutBehavior="Disabled">
+
+    <FlyoutItem Title="Home" Route="MainPage">
+        <ShellContent ContentTemplate="{DataTemplate local:MainPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Escáner" Route="scanner">
+        <ShellContent ContentTemplate="{DataTemplate local:ScannerPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Placas" Route="Placas">
+        <ShellContent ContentTemplate="{DataTemplate local:PlacasPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Arqueo Caja" Route="arqueo">
+        <ShellContent ContentTemplate="{DataTemplate local:ArqueoPage}" />
+    </FlyoutItem>
+
+    <!-- CORRECCIÓN: ruta debe ser ÚNICA -->
+    <FlyoutItem Title="Pedidos por Mesas" Route="pedidos">
+        <ShellContent ContentTemplate="{DataTemplate local:PedidosPage}" />
+    </FlyoutItem>
+
+</Shell>

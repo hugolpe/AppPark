@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppPark.Pages.TicketPreviewPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <Label Text="TICKET DE PRUEBA"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Parqueadero Demo" FontSize="20" HorizontalOptions="Center" />
+
+            <Label Text="-----------------------------------------"
+                   HorizontalOptions="Center" />
+
+            <Label x:Name="LblPlaca" FontSize="18" />
+            <Label x:Name="LblFecha" FontSize="18" />
+            <Label x:Name="LblTicket" FontSize="18" />
+
+            <Label Text="-----------------------------------------"
+                   HorizontalOptions="Center" />
+
+            <Button Text="Imprimir con SUNMI" Clicked="OnImprimir" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

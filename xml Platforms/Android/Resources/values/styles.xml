@@ -1,0 +1,5 @@
+<resources>
+  <style name="MainTheme.Launcher" parent="Theme.Splash">
+    <item name="android:windowBackground">@drawable/launch_screen</item>
+  </style>
+</resources>

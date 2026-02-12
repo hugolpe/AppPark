@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppPark.PlacasPage"
+             Title="Validar Placa">
+
+    <!-- USAMOS GRID PARA QUE EL COLLECTIONVIEW TENGA ALTURA REAL -->
+    <Grid Padding="6"
+          RowDefinitions="Auto,Auto,Auto,*,Auto">
+
+        <!-- ===================== -->
+        <!-- INGRESO DE PLACA -->
+        <!-- ===================== -->
+        <VerticalStackLayout Grid.Row="0" Spacing="4">
+            <Label Text="Ingrese placa del vehículo:"
+                   FontSize="18"/>
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                <Entry x:Name="txtPlaca"
+                       Placeholder="Ej: ABC-123"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       HeightRequest="56"
+                       TextChanged="txtPlaca_TextChanged"/>
+
+                <Button Text="Validar"
+                        Grid.Column="1"
+                        WidthRequest="100"
+                        Clicked="OnValidarClicked"/>
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- ===================== -->
+        <!-- RESULTADO / ACCIONES -->
+        <!-- ===================== -->
+        <VerticalStackLayout Grid.Row="1" Spacing="4">
+
+            <Label x:Name="lblResultado"
+                   FontSize="16"
+                   TextColor="Blue"/>
+
+            <HorizontalStackLayout Spacing="6">
+                <Label x:Name="lblTipo" FontSize="14"/>
+                <Label x:Name="lblFormato" FontSize="14"/>
+            </HorizontalStackLayout>
+
+            <Picker x:Name="pickerTarifa"
+                    Title="Seleccione una tarifa"
+                    IsVisible="False"/>
+
+            <Button x:Name="btnRegistrar"
+                    Text="Registrar Entrada"
+                    IsVisible="False"
+                    Clicked="OnRegistrarClicked"/>
+
+            <Button x:Name="btnCobrarSalida"
+                    Text="Cobrar y Registrar Salida"
+                    IsVisible="False"
+                    BackgroundColor="#2e7d32"
+                    TextColor="White"
+                    Clicked="OnCobrarClicked"/>
+        </VerticalStackLayout>
+
+        <!-- ===================== -->
+        <!-- TÍTULO LISTA -->
+        <!-- ===================== -->
+        <Label Grid.Row="2"
+               Text="Vehículos Dentro:"
+               FontSize="20"
+               FontAttributes="Bold"
+               Margin="0,6,0,2"/>
+
+        <!-- ===================== -->
+        <!-- LISTA DE VEHÍCULOS -->
+        <!-- ===================== -->
+        <CollectionView x:Name="listaDentro"
+                        Grid.Row="3">
+
+            <CollectionView.EmptyView>
+                <Label Text="No hay vehículos dentro"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       FontSize="16"
+                       TextColor="Gray"/>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="#cccccc"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle8"
+                            Margin="0,2">
+
+                        <Grid Padding="6"
+                              ColumnDefinitions="Auto,*"
+                              RowDefinitions="Auto,Auto">
+
+                            <Label Text="{Binding placa}"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   Grid.RowSpan="2"
+                                   VerticalOptions="Center"/>
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding fechaEntrada, StringFormat='Entró: {0:dd/MM/yyyy HH:mm}'}"
+                                   FontSize="14"
+                                   HorizontalOptions="End"/>
+
+                            <HorizontalStackLayout Grid.Row="1"
+                                                   Grid.Column="1"
+                                                   HorizontalOptions="End"
+                                                   Spacing="6">
+                                <Label Text="{Binding horas, StringFormat='Tiempo: {0}h'}"/>
+                                <Label Text="{Binding minutos, StringFormat='{0}m'}"/>
+                            </HorizontalStackLayout>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- ===================== -->
+        <!-- RESUMEN -->
+        <!-- ===================== -->
+        <Label x:Name="lblResumen"
+               Grid.Row="4"
+               FontSize="14"
+               TextColor="Gray"
+               Margin="0,6,0,0"/>
+
+    </Grid>
+</ContentPage>
